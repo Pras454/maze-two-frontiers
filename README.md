@@ -17,6 +17,8 @@ How it stays fast:
   never an open cell and the inner loop needs no bounds checks.
 - Visited cells are marked in place in one bytearray ('A' from S, 'B'
   from E); no distance array, no queue objects, no per-cell tuples.
+- The meeting length dist_s + dist_e + 1 is computed once per level,
+  not once per neighbour check.
 
 Reads the single file in `/input` (mazes separated by a blank line),
 writes one answer line per maze to `/output`.
