@@ -30,6 +30,7 @@ def solve_maze(maze):
     dist_s = 0
     dist_e = 0
     while front_s and front_e:
+        meet = dist_s + dist_e + 1
         if len(front_s) <= len(front_e):
             nxt = []
             ap = nxt.append
@@ -40,7 +41,7 @@ def solve_maze(maze):
                     g[v] = 65  # A
                     ap(v)
                 elif c == 66:  # B
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 69:  # E
                     return dist_s + 1
                 v = u + 1
@@ -49,7 +50,7 @@ def solve_maze(maze):
                     g[v] = 65
                     ap(v)
                 elif c == 66:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 69:
                     return dist_s + 1
                 v = u - w
@@ -58,7 +59,7 @@ def solve_maze(maze):
                     g[v] = 65
                     ap(v)
                 elif c == 66:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 69:
                     return dist_s + 1
                 v = u + w
@@ -67,7 +68,7 @@ def solve_maze(maze):
                     g[v] = 65
                     ap(v)
                 elif c == 66:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 69:
                     return dist_s + 1
             front_s = nxt
@@ -82,7 +83,7 @@ def solve_maze(maze):
                     g[v] = 66  # B
                     ap(v)
                 elif c == 65:  # A
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 83:  # S
                     return dist_e + 1
                 v = u + 1
@@ -91,7 +92,7 @@ def solve_maze(maze):
                     g[v] = 66
                     ap(v)
                 elif c == 65:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 83:
                     return dist_e + 1
                 v = u - w
@@ -100,7 +101,7 @@ def solve_maze(maze):
                     g[v] = 66
                     ap(v)
                 elif c == 65:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 83:
                     return dist_e + 1
                 v = u + w
@@ -109,7 +110,7 @@ def solve_maze(maze):
                     g[v] = 66
                     ap(v)
                 elif c == 65:
-                    return dist_s + dist_e + 1
+                    return meet
                 elif c == 83:
                     return dist_e + 1
             front_e = nxt
